@@ -793,6 +793,12 @@ single project.
 Gem maintainers may also provide custom projections by placing them in
 lib/rails/projections.json.
 
+						*g:rails_cmd*
+Set this if you want to specify a custom rails command. This could come in
+handy if you wanted to run rails in docker for example:
+>
+	let g:rails_cmd = 'docker compose run container bin/rails'
+<
 ABOUT					*rails-about* *rails-plugin-author*
 
 The latest stable version can be found at
