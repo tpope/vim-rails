@@ -990,7 +990,9 @@ function! s:app_ruby_script_command(cmd) dict abort
 endfunction
 
 function! s:app_static_rails_command(cmd) dict abort
-  if filereadable(self.real('bin/rails'))
+  if exists('g:rails_cmd')
+    let cmd = g:rails_cmd
+  elseif filereadable(self.real('bin/rails'))
     let cmd = 'bin/rails '.a:cmd
   elseif filereadable(self.real('script/rails'))
     let cmd = 'script/rails '.a:cmd
@@ -5041,7 +5043,7 @@ function! rails#buffer_setup() abort
     if self.app().has_rails5()
       call self.setvar('dispatch',
             \ dir .
-            \ self.app().ruby_script_command('bin/rails') .
+            \ self.app().ruby_script_command( get(g:, 'rails_cmd', 'bin/rails') ) .
             \ " %:s/.*/\\=rails#buffer(submatch(0)).default_task(exists('l#') ? l# : 0)/")
     else
       call self.setvar('dispatch',
